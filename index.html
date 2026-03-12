@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EHOUD MAZEZA | La Collection Privée</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #b39359;
+            --near-black: #050505;
+            --wine-red: #630d0d;
+            --font-serif: 'Bodoni Moda', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--near-black); color: white; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+
+        /* --- NOUVELLE ANIMATION D'INTRO (SANS VIDÉO) --- */
+        #luxury-intro {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: black;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        /* Effet de remplissage de vin dans le texte */
+        .liquid-text {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 8vw, 5rem);
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            position: relative;
+            color: #222; /* Couleur du texte vide */
+            background-image: linear-gradient(to top, var(--wine-red) 50%, #222 50%);
+            background-size: 100% 200%;
+            background-position: 0% 0%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fillWine 4s ease-in-out forwards;
+        }
+
+        @keyframes fillWine {
+            0% { background-position: 0% 0%; filter: blur(5px); opacity: 0; }
+            30% { opacity: 1; filter: blur(0px); }
+            70% { background-position: 0% 100%; filter: drop-shadow(0 0 10px var(--wine-red)); }
+            100% { background-position: 0% 120%; opacity: 0; transform: scale(1.1); }
+        }
+
+        /* Rideau de vin qui monte pour la transition */
+        .wine-curtain {
+            position: absolute;
+            bottom: -100%; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, #4a0404, var(--near-black));
+            z-index: 9999;
+            transition: bottom 1s ease-in-out;
+        }
+
+        /* --- CONTENU --- */
+        #main-wrapper { opacity: 0; display: none; }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, var(--near-black) 100%);
+            text-align: center;
+        }
+
+        header h1 { font-family: var(--font-serif); font-size: 4rem; color: var(--gold); margin-bottom: 1rem; }
+        header p { letter-spacing: 5px; text-transform: uppercase; color: #666; font-size: 0.8rem; }
+
+        .menu-container { max-width: 1200px; margin: 0 auto; padding: 100px 20px; }
+        .category-title { font-family: var(--font-serif); font-size: 2.5rem; text-align: center; margin-bottom: 60px; font-style: italic; color: var(--gold); }
+
+        .wine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+
+        /* ITEM DE VIN PROFESSIONNEL */
+        .wine-item {
+            background: #0c0c0c;
+            border: 1px solid #1a1a1a;
+            padding: 30px;
+            transition: 0.5s;
+            text-align: center;
+        }
+
+        .wine-item:hover { border-color: var(--wine-red); transform: translateY(-10px); background: #111; }
+
+        .wine-img-box { height: 350px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; }
+        .wine-img-box img { max-height: 100%; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); transition: 0.5s; }
+        .wine-item:hover img { transform: scale(1.05); }
+
+        .wine-appellation { color: var(--gold); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .wine-name { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 15px; }
+        .wine-guide { font-size: 0.85rem; color: #888; border-top: 1px solid #222; pt: 15px; margin-top: 15px; text-align: left; }
+        .wine-guide b { color: var(--gold); display: block; margin-top: 5px; }
+
+        footer { padding: 100px 20px; text-align: center; color: #333; font-size: 0.7rem; border-top: 1px solid #111; }
+
+        @media (max-width: 768px) { header h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+
+    <div id="luxury-intro">
+        <div class="liquid-text">Ehoud Mazeza</div>
+    </div>
+
+    <div id="main-wrapper">
+        <header>
+            <h1 data-aos="fade-up">Ehoud Mazeza</h1>
+            <p data-aos="fade-up" data-aos-delay="200">L'Art de la Gastronomie</p>
+        </header>
+
+        <div class="menu-container">
+            <h2 class="category-title" data-aos="fade-up">Notre Cave Exclusive</h2>
+            <div class="wine-grid">
+                
+                <script>
+                    const wines = [
+                        { name: "Château Margaux 2015", region: "Bordeaux, FR", img: "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=500", temp: "18°C", food: "Côte de bœuf ou Agneau" },
+                        { name: "Meursault Charmes", region: "Bourgogne, FR", img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500", temp: "12°C", food: "Homard grillé ou Saint-Jacques" },
+                        { name: "Sassicaia Tenuta", region: "Toscane, IT", img: "https://images.unsplash.com/photo-1602165039474-6869e5d448b1?w=500", temp: "17°C", food: "Truffe noire ou Gibier" },
+                        { name: "Dom Pérignon", region: "Champagne, FR", img: "https://images.unsplash.com/photo-1602165039474-6869e5d448b1?w=500", temp: "9°C", food: "Caviar ou Huîtres" },
+                        { name: "Opus One", region: "Napa Valley, US", img: "https://images.unsplash.com/photo-1628036239106-96a1a1555561?w=500", temp: "18°C", food: "Canard laqué ou Fromages affinés" },
+                        { name: "Garrus Rosé", region: "Provence, FR", img: "https://images.unsplash.com/photo-1558001373-7b93ee48ffa0?w=500", temp: "10°C", food: "Carpaccio de thon" },
+                        { name: "Castillo Ygay", region: "Rioja, ES", img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500", temp: "18°C", food: "Jambon Ibérique" },
+                        { name: "Château d'Yquem", region: "Sauternes, FR", img: "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=500", temp: "9°C", food: "Foie Gras ou Roquefort" },
+                        { name: "Hermitage La Chapelle", region: "Rhône, FR", img: "https://images.unsplash.com/photo-1628036239106-96a1a1555561?w=500", temp: "17°C", food: "Tournedos Rossini" },
+                        { name: "Sancerre Mont Damné", region: "Loire, FR", img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500", temp: "11°C", food: "Chèvre de Chavignol" }
+                    ];
+
+                    document.write(wines.map((wine, i) => `
+                        <div class="wine-item" data-aos="fade-up" data-aos-delay="${(i%3)*100}">
+                            <div class="wine-img-box"><img src="${wine.img}" alt="${wine.name}"></div>
+                            <div class="wine-appellation">${wine.region}</div>
+                            <h3 class="wine-name">${wine.name}</h3>
+                            <div class="wine-guide">
+                                <b>Dégustation:</b> Servir à ${wine.temp}
+                                <b>Accords:</b> ${wine.food}
+                            </div>
+                        </div>
+                    `).join(''));
+                </script>
+            </div>
+        </div>
+
+        <footer>
+            <p>CONCEPTION EXCLUSIVE POUR EHOUD MAZEZA</p>
+            <p>L'abus d'alcool est dangereux pour la santé.</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        window.addEventListener('load', () => {
+            const intro = document.getElementById('luxury-intro');
+            const main = document.getElementById('main-wrapper');
+
+            // On attend la fin de l'animation du texte (4s)
+            setTimeout(() => {
+                intro.style.transform = 'translateY(-100%)'; // L'intro remonte comme un rideau
+                main.style.display = 'block';
+                setTimeout(() => {
+                    main.style.opacity = '1';
+                    AOS.init({ duration: 1000, once: true });
+                }, 100);
+            }, 4500);
+        });
+    </script>
+</body>
+</html>
